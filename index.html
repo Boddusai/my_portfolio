@@ -3,138 +3,437 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Boddu Saipavankumar | Portfolio</title>
+  <meta name="description" content="Portfolio of Boddu Saipavankumar, an entry-level Python and full-stack developer skilled in Python, FastAPI, React, SQL and web application development.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Boddu Saipavankumar | Python & Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
-    * {margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; scroll-behavior:smooth;}
-    body {background:#f8fafc; color:#1e293b; line-height:1.6;}
-    a {text-decoration:none; color:inherit;}
-    .container {width:90%; max-width:1200px; margin:auto;}
-    header {background:linear-gradient(135deg,#0f172a,#2563eb); color:white; padding:60px 0;}
-    .hero {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:40px;}
-    .hero-text {flex:1;}
-    .hero-text h1 {font-size:3rem; margin-bottom:15px;}
-    .hero-text p {font-size:1.1rem; margin-bottom:20px; color:#dbeafe;}
-    .hero-buttons a {display:inline-block; margin:5px; padding:12px 20px; border-radius:8px; background:rgba(255,255,255,0.15); color:white; transition:0.3s;}
-    .hero-buttons a:hover {background:rgba(255,255,255,0.25);}
-    .hero-buttons a.primary {background:#3b82f6;}
-    .hero-image img {width:280px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.3);}
-    section {padding:60px 0;}
-    h2 {font-size:2rem; margin-bottom:25px; text-align:center;}
-    .grid {display:grid; gap:25px;}
-    .two-col {grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
-    .card {background:white; padding:25px; border-radius:16px; box-shadow:0 4px 15px rgba(0,0,0,0.08); transition:0.3s;}
-    .card:hover {transform:translateY(-5px);}
-    .skills-icons img {width:60px; margin:10px;}
-    .tags span {display:inline-block; background:#dbeafe; color:#1d4ed8; padding:8px 12px; border-radius:20px; margin:5px; font-size:0.9rem;}
-    .project-link, .cert-link {display:inline-block; margin-top:15px; color:#2563eb; font-weight:bold;}
-    .dark-section {background:#0f172a; color:white;}
-    .dark-section .card {background:rgba(255,255,255,0.05); color:white;}
-    footer {background:black; color:#94a3b8; text-align:center; padding:30px 0;}
-    footer a {color:#60a5fa; margin:0 10px;}
-    .icon {margin-right:8px;}
-    @media(max-width:768px){
-      .hero {flex-direction:column-reverse; text-align:center;}
-      .hero-text h1 {font-size:2.2rem;}
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #65718a;
+      --line: #e4e9f2;
+      --navy: #0b1220;
+      --navy-2: #111d33;
+      --blue: #4f8cff;
+      --cyan: #51d6d2;
+      --soft-blue: #eaf2ff;
+      --shadow: 0 18px 55px rgba(22, 37, 66, .09);
+      --radius: 20px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: "DM Sans", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, 90%); margin: 0 auto; }
+    .site-header { background: var(--navy); color: #fff; overflow: hidden; position: relative; }
+    .site-header::before, .site-header::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+    .site-header::before { width: 420px; height: 420px; right: -120px; top: -190px; background: rgba(79,140,255,.18); }
+    .site-header::after { width: 300px; height: 300px; left: 35%; bottom: -240px; background: rgba(81,214,210,.10); }
+    nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; }
+    .brand { font: 800 1.05rem "Manrope", sans-serif; letter-spacing: -.4px; }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 23px; color: #c8d2e4; font-size: .91rem; }
+    .nav-links a:hover { color: #fff; }
+    .hero { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 55px; padding: 76px 0 92px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #9dbbff; font-size: .82rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 18px; }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--cyan); }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(2.55rem, 5vw, 4.25rem); letter-spacing: -2.5px; margin-bottom: 18px; }
+    h1 span { color: #75a5ff; }
+    .hero-copy { max-width: 670px; color: #c4cee0; font-size: 1.08rem; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: .92rem; transition: .2s ease; border: 1px solid rgba(255,255,255,.17); color: #fff; background: rgba(255,255,255,.07); }
+    .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.14); }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.primary:hover { background: #3478f5; }
+    .profile-wrap { justify-self: end; position: relative; width: min(360px, 100%); }
+    .profile-frame { padding: 10px; border: 1px solid rgba(255,255,255,.22); border-radius: 28px; background: rgba(255,255,255,.08); transform: rotate(2deg); box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+    .profile-frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border-radius: 20px; background: #1d2a42; }
+    .profile-note { position: absolute; left: -35px; bottom: 22px; padding: 12px 16px; background: #fff; color: var(--ink); border-radius: 12px; box-shadow: var(--shadow); font-size: .82rem; font-weight: 700; transform: rotate(-3deg); }
+    .profile-note i { color: #16a58f; margin-right: 6px; }
+    section { padding: 82px 0; }
+    .section-heading { margin-bottom: 34px; }
+    .section-heading .kicker { color: #3478e8; text-transform: uppercase; letter-spacing: 1.6px; font-size: .76rem; font-weight: 800; margin-bottom: 8px; }
+    .section-heading h2 { font-size: clamp(1.8rem, 3vw, 2.45rem); letter-spacing: -.8px; }
+    .section-heading p { color: var(--muted); max-width: 690px; margin-top: 10px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; }
+    .panel, .project-card, .skill-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .panel { padding: 28px; }
+    .panel h3 { font-size: 1.15rem; margin-bottom: 13px; }
+    .panel p { color: var(--muted); }
+    .education-item { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .education-item:last-child { border: 0; padding-bottom: 0; }
+    .education-item strong { display: block; }
+    .education-item span { display: block; color: var(--muted); font-size: .91rem; }
+    .skill-section { background: #edf2fa; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-panel { padding: 22px; box-shadow: none; }
+    .skill-panel h3 { font-size: 1rem; margin-bottom: 14px; }
+    .skill-panel h3 i { color: #3478e8; margin-right: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags span { padding: 7px 11px; border-radius: 999px; background: var(--soft-blue); color: #2459a8; font-size: .82rem; font-weight: 600; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project-card { padding: 26px; display: flex; flex-direction: column; min-height: 100%; transition: .22s ease; }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 22px 60px rgba(22,37,66,.13); }
+    .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .project-icon { width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center; border-radius: 13px; background: #eaf2ff; color: #2868d7; font-size: 1.2rem; }
+    .project-label { color: #2671d9; background: #edf5ff; border-radius: 999px; padding: 5px 10px; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+    .project-card h3 { font-size: 1.16rem; margin-bottom: 10px; }
+    .project-card p { color: var(--muted); font-size: .92rem; margin-bottom: 16px; }
+    .project-card ul { padding-left: 19px; color: var(--muted); font-size: .88rem; margin: 0 0 18px; }
+    .project-card li { margin: 4px 0; }
+    .project-card .tags { margin-top: auto; margin-bottom: 18px; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 16px; border-top: 1px solid var(--line); padding-top: 15px; }
+    .project-links a { color: #2868d7; font-size: .87rem; font-weight: 800; }
+    .project-links a:hover { color: #14468f; }
+    .dark-section { background: var(--navy); color: #fff; }
+    .dark-section .section-heading p { color: #aebbd0; }
+    .dark-section .section-heading .kicker { color: var(--cyan); }
+    .experience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .dark-panel { padding: 27px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.055); border-radius: var(--radius); }
+    .dark-panel h3 { font-size: 1.12rem; margin-bottom: 10px; }
+    .dark-panel p, .dark-panel li { color: #bdc9dc; font-size: .92rem; }
+    .dark-panel ul { padding-left: 20px; }
+    .dark-panel a { color: #83b0ff; font-weight: 700; }
+    .cert-row { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .cert-row:last-child { border: 0; padding-bottom: 0; }
+    .cert-row strong { display: block; }
+    .cert-row span { display: block; color: #bdc9dc; font-size: .88rem; }
+    .contact-card { background: linear-gradient(135deg, #eaf2ff, #e7fbf8); border: 1px solid #d8e7f6; border-radius: 24px; padding: 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact-card h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    .contact-card p { color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-links a { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #1d4f98; border: 1px solid #d9e6f6; padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: .88rem; }
+    .contact-links a:hover { background: #f8fbff; }
+    footer { background: #070d18; color: #9eabc0; text-align: center; padding: 28px 0; font-size: .88rem; }
+    footer strong { color: #fff; }
+    footer .footer-links { margin-top: 9px; display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; }
+    footer a { color: #8eb5ff; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr .65fr; gap: 25px; }
+      .profile-wrap { width: 285px; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 13px 18px; font-size: .84rem; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 52px 0 70px; }
+      .hero .eyebrow { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      .profile-wrap { justify-self: center; width: min(270px, 78vw); }
+      .profile-note { left: -22px; }
+      section { padding: 62px 0; }
+      .about-grid, .projects-grid, .experience-grid, .skill-grid { grid-template-columns: 1fr; }
+      .contact-card { align-items: flex-start; flex-direction: column; padding: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
+  <header class="site-header" id="home">
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home">BODDU <span>SAIPAVANKUMAR</span></a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
 
-<header>
-  <div class="container hero">
-    <div class="hero-text">
-      <h1>Hi, I'm</h1>
-      <h1>Boddu Saipavankumar</h1>
-      <p>Entry-level Python Developer with practical experience in Python, MySQL, HTML, CSS, and backend development.</p>
-      <div class="hero-buttons">
-        <a href="mailto:boddusaipavan144@gmail.com"><i class="fas fa-envelope icon"></i>Email</a>
-        <a href="https://www.linkedin.com/in/boddu-saipavankumar-6418a5276/" target="_blank"><i class="fab fa-linkedin icon"></i>LinkedIn</a>
-        <a href="https://github.com/Boddusai" target="_blank"><i class="fab fa-github icon"></i>GitHub</a>
-        <a href="#projects" class="primary"><i class="fas fa-code icon"></i>Projects</a>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Python · Backend · Full Stack</div>
+          <h1>Hi, I'm <span>Boddu Saipavankumar.</span></h1>
+          <p class="hero-copy">
+            Entry-level Python Developer with hands-on experience building and deploying full-stack applications using Python, FastAPI, REST APIs, SQL, React, and modern web technologies. Interested in building reliable backend systems and practical software solutions.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects"><i class="fa-solid fa-code"></i> Explore Projects</a>
+            <a class="btn" href="mailto:boddusaipavan144@gmail.com"><i class="fa-solid fa-envelope"></i> Contact Me</a>
+            <a class="btn" href="https://github.com/Boddusai" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/boddu-saipavankumar-6418a5276/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          </div>
+        </div>
+        <div class="profile-wrap">
+          <div class="profile-frame">
+            <!-- Keep bspk_pic.png in the same folder as this index.html file. -->
+            <img src="bspk_pic.png" alt="Portrait of Boddu Saipavankumar" onerror="this.style.display='none'; this.parentElement.style.minHeight='280px'; this.parentElement.style.background='linear-gradient(135deg,#1c3154,#245e83)';">
+          </div>
+        </div>
       </div>
     </div>
-    <div class="hero-image">
-      <img src="/my_portfolio/bspk_pic.png" alt="Boddu Saipavankumar">
-    </div>
-  </div>
-</header>
+  </header>
 
-<section>
-  <div class="container grid two-col">
-    <div class="card">
-      <h2>About Me</h2>
-      <p>Quick learner, self-motivated developer passionate about scalable software solutions, backend systems, and problem-solving.</p>
-    </div>
-    <div class="card">
-      <h2>Education</h2>
-      <p><strong>B.Tech (EEE)</strong><br>Sree Vahini Institute of Science And Technology (2021–2024)</p><br>
-      <p><strong>Diploma (EEE)</strong><br>Sree Vahini Institute of Science And Technology (2018–2021)</p>
-    </div>
-  </div>
-</section>
-
-<section style="background:#e2e8f0;">
-  <div class="container">
-    <h2>Technical Skills</h2>
-    <div class="card" style="text-align:center;">
-      <div class="skills-icons">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL">
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">A little about me</div>
+          <h2>About Me & Education</h2>
+          <p>I enjoy turning ideas into useful applications, learning new technologies, and solving problems through clean and maintainable code.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <h3><i class="fa-regular fa-user" style="color:#3478e8;margin-right:8px"></i>About Me</h3>
+            <p>
+              I am an entry-level developer focused on Python and full-stack application development. I have practical experience developing REST APIs, integrating databases, implementing authentication, and deploying applications. I am a quick learner with a self-motivated approach, a problem-solving mindset, and an interest in continuously improving my technical skills.
+            </p>
+          </article>
+          <article class="panel">
+            <h3><i class="fa-solid fa-graduation-cap" style="color:#3478e8;margin-right:8px"></i>Education</h3>
+            <div class="education-item">
+              <strong>Bachelor of Technology – EEE</strong>
+              <span>Sree Vahini Institute of Science and Technology · JNTU Kakinada</span>
+              <span>2021 – 2024</span>
+            </div>
+            <div class="education-item">
+              <strong>Diploma – EEE</strong>
+              <span>Sree Vahini Institute of Science and Technology · SBTET</span>
+              <span>2018 – 2021</span>
+            </div>
+            <div class="education-item">
+              <strong>SSC</strong>
+              <span>ZPHS Gampalagudem · 2017 – 2018</span>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="tags">
-        <span>Python</span><span>OOP</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>GitHub</span>
+    </section>
+
+    <section class="skill-section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">What I work with</div>
+          <h2>Technical Skills</h2>
+          <p>Technologies and tools used across my learning and project development.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-panel">
+            <h3><i class="fa-brands fa-python"></i>Programming</h3>
+            <div class="tags"><span>Python</span><span>OOP</span><span>Data Structures (Basic)</span></div>
+          </article>
+          <article class="skill-panel">
+            <h3><i class="fa-solid fa-server"></i>Backend Development</h3>
+            <div class="tags"><span>FastAPI</span><span>REST APIs</span><span>JWT Authentication</span></div>
+          </article>
+          <article class="skill-panel">
+            <h3><i class="fa-solid fa-database"></i>Databases</h3>
+            <div class="tags"><span>MySQL</span><span>SQLite</span><span>PostgreSQL (Neon)</span></div>
+          </article>
+          <article class="skill-panel">
+            <h3><i class="fa-solid fa-laptop-code"></i>Frontend & Web</h3>
+            <div class="tags"><span>React</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Material UI</span></div>
+          </article>
+          <article class="skill-panel">
+            <h3><i class="fa-solid fa-screwdriver-wrench"></i>Developer Tools</h3>
+            <div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Swagger UI</span><span>MySQL Workbench</span></div>
+          </article>
+          <article class="skill-panel">
+            <h3><i class="fa-solid fa-cloud-arrow-up"></i>Deployment & Strengths</h3>
+            <div class="tags"><span>Render</span><span>Vercel</span><span>Communication</span><span>Teamwork</span><span>Quick Learning</span><span>Problem-Solving</span></div>
+          </article>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="projects">
-  <div class="container">
-    <h2>Projects</h2>
-    <div class="grid two-col">
-      <div class="card">
-        <h3><i class="fas fa-university icon"></i>ATM Simulation Using Python</h3>
-        <p>Developed secure ATM banking operations including deposit, withdrawal, login, and transaction handling.</p>
-        <div class="tags"><span>Python</span><span>OOP</span><span>File Handling</span></div>
-        <a href="https://github.com/Boddusai/My-Python-Projects/tree/main/ATM_Project" target="_blank" class="project-link"><i class="fas fa-link icon"></i>View Project</a>
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Selected work</div>
+          <h2>Projects</h2>
+          <p>A selection of backend, AI, and full-stack applications I have developed and deployed.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-eye"></i></div>
+              <span class="project-label">Featured · Live</span>
+            </div>
+            <h3>AI-Powered Online Examination Proctoring System</h3>
+            <p>A full-stack online examination platform with AI-assisted monitoring for suspicious activity during exams.</p>
+            <ul>
+              <li>Student and admin roles with JWT authentication.</li>
+              <li>Face, multiple-face, eye/look-away, and head-movement monitoring using OpenCV and MediaPipe.</li>
+              <li>Suspicious activity scoring, tab-switch detection, reports, analytics, and exam leaderboards.</li>
+              <li>Deployed with React on Vercel, FastAPI on Render, and Neon PostgreSQL.</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>OpenCV</span><span>MediaPipe</span><span>JWT</span></div>
+            <div class="project-links">
+              <a href="https://ai-exam-proctoring-system-ruddy.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Project</a>
+              <a href="https://github.com/Boddusai/AI-Exam-Proctoring-System" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source Code</a>
+              <a href="https://ai-exam-proctoring-backend.onrender.com/docs" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book"></i> API Docs</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-store"></i></div>
+              <span class="project-label">Full Stack · Live</span>
+            </div>
+            <h3>Maneendra General Stores – E-commerce Website</h3>
+            <p>A full-stack online grocery store application designed to support customer shopping and store administration.</p>
+            <ul>
+              <li>Customer shopping experience with product browsing, cart, and order placement.</li>
+              <li>Admin dashboard for managing products and orders.</li>
+              <li>Order, payment, and delivery workflows, including COD verification.</li>
+              <li>Persistent database storage and production deployment on Railway.</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Railway</span></div>
+            <div class="project-links">
+              <a href="https://maneendra-general-stores-fullstack-production.up.railway.app" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Website</a>
+              <a href="https://github.com/Boddusai/maneendra-general-stores-fullstack" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source Code</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-list-check"></i></div>
+              <span class="project-label">Full Stack · Live</span>
+            </div>
+            <h3>Task Manager Using REST API</h3>
+            <p>A full-stack task management application built with FastAPI and React to organize daily tasks.</p>
+            <ul>
+              <li>RESTful Create, Read, Update, and Delete operations.</li>
+              <li>SQLite persistence with SQLAlchemy and Pydantic validation.</li>
+              <li>Reusable API endpoints, status codes, and error handling.</li>
+              <li>Backend deployed on Render and frontend on Vercel.</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>SQLite</span><span>SQLAlchemy</span><span>Pydantic</span></div>
+            <div class="project-links">
+              <a href="https://task-manager-5ojq-42p6701t5-saipavan1.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Project</a>
+              <a href="https://github.com/Boddusai/task-manager" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source Code</a>
+              <a href="https://task-manager-api-o4km.onrender.com/docs" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book"></i> API Docs</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-building-columns"></i></div>
+              <span class="project-label">Python Project</span>
+            </div>
+            <h3>ATM Simulation Using Python</h3>
+            <p>A command-line ATM application that simulates basic banking operations with input validation.</p>
+            <ul>
+              <li>Secure login, deposit, withdrawal, and balance inquiry.</li>
+              <li>Uses functions, loops, conditional logic, and file handling.</li>
+              <li>Includes exception handling and transaction input validation.</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>OOP</span><span>File Handling</span><span>Exception Handling</span></div>
+            <div class="project-links">
+              <a href="https://github.com/Boddusai/My-Python-Projects/tree/main/ATM_Project" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> View Project</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+              <span class="project-label">Business Website · Live</span>
+            </div>
+            <h3>Vijaypaul Milk & Cooldrinks Website</h3>
+            <p>A product and ordering website for a local milk and cooldrinks store, with separate customer and admin experiences.</p>
+            <ul>
+              <li>Product catalogue for milk, curd, paneer, ice creams, beverages, snacks, and more.</li>
+              <li>Separate customer and admin dashboards with product management.</li>
+              <li>Designed for a real local business and deployed online.</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <div class="project-links">
+              <a href="https://saipavanboddu.pythonanywhere.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Website</a>
+              <a href="https://github.com/Boddusai/vijaypaul-milk-cooldrinks" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source Code</a>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="card">
-        <h3><i class="fas fa-list-check icon"></i>To-Do List Application</h3>
-        <p>Built a task manager with add, update, delete, persistent storage, and exception handling.</p>
-        <div class="tags"><span>Python</span><span>Data Structures</span></div>
-        <a href="https://github.com/Boddusai/My-Python-Projects/tree/main/To_Do_List_Application" target="_blank" class="project-link"><i class="fas fa-link icon"></i>View Project</a>
+    </section>
+
+    <section class="dark-section" id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Experience & learning</div>
+          <h2>Internship & Certifications</h2>
+          <p>Practical experience, technical training, and continuous learning.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="dark-panel">
+            <h3><i class="fa-solid fa-chalkboard-user" style="color:#51d6d2;margin-right:8px"></i>Internship</h3>
+            <div class="cert-row">
+              <strong>Future Skill Expert – Government Schools</strong>
+              <span>ICT-based training and digital literacy support</span>
+            </div>
+            <ul>
+              <li>Provided ICT-based training sessions to students and teachers on emerging technologies.</li>
+              <li>Helped students improve digital awareness and understanding of basic computer technologies.</li>
+              <li>Strengthened communication, presentation, mentoring, and problem-solving skills.</li>
+            </ul>
+            <p style="margin-top:18px"><a href="https://drive.google.com/file/d/1bpsuWKYYjZrtAl6DQAXRtBexZMhhmNr4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-arrow-up"></i> View Internship Certificate</a></p>
+          </article>
+          <article class="dark-panel">
+            <h3><i class="fa-solid fa-award" style="color:#51d6d2;margin-right:8px"></i>Certifications</h3>
+            <div class="cert-row">
+              <strong>Python Programming Training – Naresh i Technologies</strong>
+              <span>Six-month training covering Python, OOP, data structures, file handling, exception handling, MySQL, SQL, and FastAPI REST API development.</span>
+              <a href="https://drive.google.com/file/d/1S7mxRJ4H28mNFHkVl9XF6HL1B8D-eCi_/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Naresh i Technologies Certificate</a>
+            </div>
+            <div class="cert-row">
+              <strong>HackerRank – Python (Basic) Skill Certification</strong>
+              <span>Python fundamentals, problem-solving, data types, functions, loops, and conditional statements.</span>
+              <a href="https://drive.google.com/file/d/1jL-3U9ves_t5lhIgswJrTRan8NbBd2Vb/view?usp=sharing" target="_blank" rel="noopener noreferrer">View HackerRank Certificate</a>
+            </div>
+            <div class="cert-row">
+              <strong>SoloLearn – Python Developer Certification</strong>
+              <span>Online Python programming course covering fundamentals and programming concepts.</span>
+              <a href="https://drive.google.com/file/d/1RDKA-XcnEtisS846FrjdN4G20jFAUgyQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">View SoloLearn Certificate</a>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="dark-section">
-  <div class="container grid two-col">
-    <div class="card">
-      <h2>Internship</h2>
-      <p>Future Skill Expert – Government Schools<br>Delivered ICT-based technical training and enhanced digital literacy.</p>
-      <a href="https://drive.google.com/file/d/1bpsuWKYYjZrtAl6DQAXRtBexZMhhmNr4/view?usp=drivesdk" target="_blank" class="cert-link">View Internship Certificate</a>
-    </div>
-    <div class="card">
-      <h2>Certifications</h2>
-      <ul>
-        <li>IBM Python for Data Science<br><a href="https://drive.google.com/file/d/1FMg9a-TsYdZVPBurqVxTqvMoniM2cy0P/view?usp=drivesdk" target="_blank" class="cert-link">View Certificate</a></li><br>
-        <li>SoloLearn Python Developer Certification<br><a href="https://drive.google.com/file/d/1RDKA-XcnEtisS846FrjdN4G20jFAUgyQ/view?usp=drivesdk" target="_blank" class="cert-link">View Certificate</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="section-heading" style="margin:0">
+              <div class="kicker">Let's connect</div>
+              <h2>Interested in working together?</h2>
+              <p>I'm looking for entry-level opportunities in Python development and full-stack application development.</p>
+            </div>
+            <p style="margin-top:12px"><i class="fa-solid fa-phone" style="color:#3478e8;margin-right:8px"></i>+91 89780 58269 · <i class="fa-solid fa-envelope" style="color:#3478e8;margin:0 5px 0 8px"></i>boddusaipavan144@gmail.com</p>
+            <p style="margin-top:5px;color:#65718a">Languages: Telugu, English</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:boddusaipavan144@gmail.com"><i class="fa-solid fa-envelope"></i>Email</a>
+            <a href="https://www.linkedin.com/in/boddu-saipavankumar-6418a5276/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+            <a href="https://github.com/Boddusai" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<footer>
-  <h3>Boddu Saipavankumar</h3>
-  <p><i class="fas fa-envelope icon"></i><a href="mailto:boddusaipavan144@gmail.com">boddusaipavan144@gmail.com</a></p>
-  <p><i class="fab fa-linkedin icon"></i><a href="https://www.linkedin.com/in/boddu-saipavankumar-6418a5276/" target="_blank">LinkedIn</a> |
-     <i class="fab fa-github icon"></i><a href="https://github.com/Boddusai" target="_blank">GitHub</a></p>
-  <p>Languages: Telugu, English</p>
-</footer>
-
+  <footer>
+    <div class="container">
+      <strong>Boddu Saipavankumar</strong>
+      <p>Python Developer · Backend Developer · Full-Stack Developer</p>
+      <div class="footer-links">
+        <a href="mailto:boddusaipavan144@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/boddu-saipavankumar-6418a5276/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Boddusai" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+      <p style="margin-top:14px">© <span id="year"></span> Boddu Saipavankumar. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
